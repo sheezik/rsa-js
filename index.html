@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSA Шифрование</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-lock"></i> RSA Шифрование</h1>
+            <p class="subtitle">Реализация алгоритма RSA на JavaScript</p>
+        </header>
+
+        <div class="tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="encryption">
+                    <i class="fas fa-key"></i> Шифрование
+                </button>
+                <button class="tab-btn" data-tab="keys">
+                    <i class="fas fa-key"></i> Ключи
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Вкладка Шифрование -->
+                <div id="encryption" class="tab-pane active">
+                    <div class="card">
+                        <h2><i class="fas fa-cogs"></i> Генерация ключей</h2>
+                        
+                        <div class="input-group">
+                            <label for="p-input"><i class="fas fa-hashtag"></i> Простое число p:</label>
+                            <input type="text" id="p-input" placeholder="Введите простое число p">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="q-input"><i class="fas fa-hashtag"></i> Простое число q:</label>
+                            <input type="text" id="q-input" placeholder="Введите простое число q">
+                        </div>
+                        
+                        <div class="button-group">
+                            <button id="gen-primes-btn" class="btn secondary">
+                                <i class="fas fa-random"></i> Случайные простые числа (8 бит)
+                            </button>
+                            <button id="gen-keys-btn" class="btn primary">
+                                <i class="fas fa-key"></i> Сгенерировать ключи
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2><i class="fas fa-envelope"></i> Шифрование/Дешифрование</h2>
+                        
+                        <div class="input-group">
+                            <label for="message-input"><i class="fas fa-comment"></i> Текст:</label>
+                            <textarea id="message-input" rows="6" placeholder="Введите текст для шифрования или шифр для дешифрования"></textarea>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button id="encrypt-btn" class="btn success">
+                                <i class="fas fa-lock"></i> Зашифровать
+                            </button>
+                            <button id="decrypt-btn" class="btn warning">
+                                <i class="fas fa-unlock"></i> Расшифровать
+                            </button>
+                            <button id="clear-btn" class="btn danger">
+                                <i class="fas fa-trash"></i> Очистить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Вкладка Ключи -->
+                <div id="keys" class="tab-pane">
+                    <div class="card">
+                        <h2><i class="fas fa-key"></i> Текущие ключи</h2>
+                        
+                        <div class="key-display">
+                            <h3><i class="fas fa-key"></i> Публичный ключ (n, e):</h3>
+                            <pre id="public-key-output">Ключи не сгенерированы</pre>
+                            
+                            <h3><i class="fas fa-key"></i> Приватный ключ (d):</h3>
+                            <pre id="private-key-output">Ключи не сгенерированы</pre>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button id="show-keys-btn" class="btn primary">
+                                <i class="fas fa-eye"></i> Показать ключи
+                            </button>
+                            <button id="copy-public-btn" class="btn secondary">
+                                <i class="fas fa-copy"></i> Копировать публичный ключ
+                            </button>
+                            <button id="copy-private-btn" class="btn secondary">
+                                <i class="fas fa-copy"></i> Копировать приватный ключ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2><i class="fas fa-info-circle"></i> Информация о RSA</h2>
+                        <div class="info">
+                            <p><strong>RSA (Rivest–Shamir–Adleman)</strong> — криптографический алгоритм с открытым ключом.</p>
+                            <p><strong>Публичный ключ (n, e):</strong> используется для шифрования, может быть передан открыто.</p>
+                            <p><strong>Приватный ключ (d):</strong> используется для дешифрования, должен храниться в секрете.</p>
+                            <p><strong>n = p × q</strong>, где p и q — большие простые числа.</p>
+                            <p>Эта реализация поддерживает русские и английские буквы, цифры и символы.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="notification" class="notification"></div>
+
+        <footer>
+            <p>RSA на JavaScript • Аналог Go-программы • <span id="chars-count">0</span> символов в алфавите</p>
+        </footer>
+    </div>
+
+    <script src="rsa.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
